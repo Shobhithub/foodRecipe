@@ -1,0 +1,127 @@
+/* Custom Styles */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #f97316;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ea580c;
+}
+
+/* Recipe Card Hover Effect */
+.recipe-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Category Button Active State */
+.category-btn.active {
+    ring: 4px solid rgba(249, 115, 22, 0.3);
+    transform: scale(1.05);
+}
+
+/* Image Loading Skeleton */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Line Clamp for Text */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Modal Animation */
+#recipeModal {
+    transition: opacity 0.3s ease;
+}
+
+#recipeModal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#recipeModal:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Toast Animation */
+#toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Hero Background Pattern */
+.bg-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgba(249, 115, 22, 0.15) 1px, transparent 0);
+    background-size: 40px 40px;
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Custom Selection */
+::selection {
+    background: #fdba74;
+    color: #7c2d12;
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    header, footer, .no-print {
+        display: none;
+    }
+    
+    #recipeModal {
+        position: static;
+        overflow: visible;
+    }
+}

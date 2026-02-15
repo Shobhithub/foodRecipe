@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Flavors - Healthy Recipes & Cooking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 font-['Inter']">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2">
+                    <div class="bg-orange-500 p-2 rounded-full">
+                        <i data-lucide="utensils" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-2xl font-['Playfair_Display'] font-bold text-gray-800">Indian Flavors</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-orange-500 font-medium transition">Home</a>
+                    <a href="#recipes" class="text-gray-700 hover:text-orange-500 font-medium transition">Recipes</a>
+                    <a href="#categories" class="text-gray-700 hover:text-orange-500 font-medium transition">Categories</a>
+                    <a href="#about" class="text-gray-700 hover:text-orange-500 font-medium transition">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-orange-500 font-medium transition">Contact</a>
+                </nav>
+
+                <!-- Search & Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search recipes..." 
+                            class="pl-10 pr-4 py-2 border border-gray-200 rounded-full focus:outline-none focus:border-orange-500 w-64 transition">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-2.5"></i>
+                    </div>
+                    <button class="p-2 hover:bg-gray-100 rounded-full transition">
+                        <i data-lucide="heart" class="w-5 h-5 text-gray-600"></i>
+                    </button>
+                    <button class="p-2 hover:bg-gray-100 rounded-full transition">
+                        <i data-lucide="user" class="w-5 h-5 text-gray-600"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2">
+                    <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#" class="block py-2 text-gray-700 hover:text-orange-500">Home</a>
+                <a href="#recipes" class="block py-2 text-gray-700 hover:text-orange-500">Recipes</a>
+                <a href="#categories" class="block py-2 text-gray-700 hover:text-orange-500">Categories</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-orange-500">About</a>
+                <input type="text" placeholder="Search..." class="w-full px-4 py-2 border rounded-lg mt-2">
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-orange-50 to-red-50 py-16 lg:py-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-medium">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                        <span>Trending Now</span>
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-['Playfair_Display'] font-bold text-gray-900 leading-tight">
+                        Discover Authentic <span class="text-orange-600">Indian Cuisine</span> Made Easy
+                    </h1>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Explore 1000+ healthy, delicious recipes from across India. From street food to royal delicacies, bring the flavors of India to your kitchen.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToRecipes()" class="px-8 py-4 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            Explore Recipes
+                        </button>
+                        <button class="px-8 py-4 bg-white text-orange-600 border-2 border-orange-600 rounded-full font-semibold hover:bg-orange-50 transition">
+                            Subscribe Free
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-6 pt-4">
+                        <div class="flex -space-x-3">
+                            <img src="http://static.photos/people/100x100/1" alt="User" class="w-10 h-10 rounded-full border-2 border-white">
+                            <img src="http://static.photos/people/100x100/2" alt="User" class="w-10 h-10 rounded-full border-2 border-white">
+                            <img src="http://static.photos/people/100x100/3" alt="User" class="w-10 h-10 rounded-full border-2 border-white">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600">+2M</div>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <span class="font-bold text-gray-900">2 Million+</span> Happy Cooks
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="http://static.photos/food/800x600/42" alt="Indian Food" class="w-full h-auto object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-2 rounded-full shadow-lg">
+                            <div class="flex items-center space-x-1">
+                                <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                                <span class="font-bold text-gray-800">4.9</span>
+                                <span class="text-gray-600 text-sm">(2.4k)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Cards -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i data-lucide="leaf" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Healthy</p>
+                                <p class="font-bold text-gray-800">Nutritious Meals</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl hidden lg:block">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i data-lucide="timer" class="w-6 h-6 text-red-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Quick</p>
+                                <p class="font-bold text-gray-800">30 Min Meals</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-['Playfair_Display'] font-bold text-gray-900 mb-4">Browse Categories</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Find the perfect recipe for any occasion, from quick breakfasts to elaborate dinner feasts.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <button onclick="filterByCategory('all')" class="category-btn active group relative overflow-hidden rounded-2xl aspect-square bg-gradient-to-br from-orange-400 to-red-500 p-6 text-white hover:shadow-xl transition-all duration-300">
+                    <div class="relative z-10 flex flex-col items-center justify-center h-full">
+                        <i data-lucide="layout-grid" class="w-10 h-10 mb-3"></i>
+                        <span class="font-semibold">All Recipes</span>
+                    </div>
+                </button>
+                
+                <button onclick="filterByCategory('breakfast')" class="category-btn group relative overflow-hidden rounded-2xl aspect-square bg-gradient-to-br from-yellow-400 to-orange-500 p-6 text-white hover:shadow-xl transition-all duration-300">
+                    <div class="relative z-10 flex flex-col items-center justify-center h-full">
+                        <i data-lucide="coffee" class="w-10 h-10 mb-3"></i>
+                        <span class="font-semibold">Breakfast</span>
+                    </div>
+                </button>
+
+                <button onclick="filterByCategory('lunch')" class="category-btn group relative overflow-hidden rounded-2xl aspect-square bg-gradient-to-br from-green-400 to-teal-500 p-6 text-white hover:shadow-xl transition-all duration-300">
+                    <div class="relative z-10 flex flex-col items-center justify-center h-full">
+                        <i data-lucide="sun" class="w-10 h-10 mb-3"></i>
+                        <span class="font-semibold">Lunch</span>
+                    </div>
+                </button>
+
+                <button onclick="filterByCategory('dinner')" class="category-btn group relative overflow-hidden rounded-2xl aspect-square bg-gradient-to-br from-purple-400 to-pink-500 p-6 text-white hover:shadow-xl transition-all duration-300">
+                    <div class="relative z-10 flex flex-col items-center justify-center h-full">
+                        <i data-lucide="moon" class="w-10 h-10 mb-3"></i>
+                        <span class="font-semibold">Dinner</span>
+                    </div>
+                </button>
+
+                <button onclick="filterByCategory('snacks')" class="category-btn group relative overflow-hidden rounded-2xl aspect-square bg-gradient-to-br from-blue-400 to-indigo-500 p-6 text-white hover:shadow-xl transition-all duration-300">
+                    <div class="relative z-10 flex flex-col items-center justify-center h-full">
+                        <i data-lucide="cookie" class="w-10 h-10 mb-3"></i>
+                        <span class="font-semibold">Snacks</span>
+                    </div>
+                </button>
+
+                <button onclick="filterByCategory('dessert')" class="category-btn group relative overflow-hidden rounded-2xl aspect-square bg-gradient-to-br from-pink-400 to-rose-500 p-6 text-white hover:shadow-xl transition-all duration-300">
+                    <div class="relative z-10 flex flex-col items-center justify-center h-full">
+                        <i data-lucide="cake" class="w-10 h-10 mb-3"></i>
+                        <span class="font-semibold">Desserts</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Recipes Section -->
+    <section id="recipes" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div>
+                    <h2 class="text-3xl lg:text-4xl font-['Playfair_Display'] font-bold text-gray-900 mb-2">Latest Recipes</h2>
+                    <p class="text-gray-600">Fresh from the kitchen to your screen</p>
+                </div>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <select id="sortSelect" onchange="sortRecipes()" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 bg-white">
+                        <option value="newest">Newest First</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="quickest">Quickest</option>
+                    </select>
+                    <button class="p-2 bg-white border border-gray-300 rounded-lg hover:border-orange-500 transition">
+                        <i data-lucide="grid-3x3" class="w-5 h-5 text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recipe Grid -->
+            <div id="recipeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Recipes will be injected here by JavaScript -->
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-12">
+                <button onclick="loadMoreRecipes()" class="px-8 py-3 bg-white border-2 border-orange-600 text-orange-600 rounded-full font-semibold hover:bg-orange-50 transition">
+                    Load More Recipes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-orange-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-2xl mx-auto">
+                <i data-lucide="mail" class="w-12 h-12 mx-auto mb-4 opacity-80"></i>
+                <h2 class="text-3xl lg:text-4xl font-['Playfair_Display'] font-bold mb-4">Get Recipes in Your Inbox</h2>
+                <p class="text-orange-100 mb-8 text-lg">Subscribe to our newsletter and never miss a delicious recipe. Join 50,000+ food lovers!</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="Enter your email" required 
+                        class="flex-1 px-6 py-4 rounded-full text-gray-800 focus:outline-none focus:ring-4 focus:ring-orange-400">
+                    <button type="submit" class="px-8 py-4 bg-gray-900 text-white rounded-full font-semibold hover:bg-gray-800 transition whitespace-nowrap">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="http://static.photos/kitchen/800x600/1" alt="Cooking" class="rounded-3xl shadow-xl w-full">
+                </div>
+                <div class="lg:w-1/2 space-y-6">
+                    <h2 class="text-3xl lg:text-4xl font-['Playfair_Display'] font-bold text-gray-900">Passionate About Healthy Indian Cooking</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Welcome to Indian Flavors, where traditional meets healthy. Our mission is to make authentic Indian cooking accessible to everyone, with detailed step-by-step instructions and nutritional information.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 pt-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-600 mb-1">1000+</div>
+                            <div class="text-sm text-gray-600">Recipes</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-600 mb-1">2M+</div>
+                            <div class="text-sm text-gray-600">Monthly Readers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-600 mb-1">50+</div>
+                            <div class="text-sm text-gray-600">Categories</div>
+                        </div>
+                    </div>
+                    <button class="px-8 py-3 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition mt-4">
+                        Learn Our Story
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-gray-300 py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="bg-orange-500 p-2 rounded-full">
+                            <i data-lucide="utensils" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-xl font-['Playfair_Display'] font-bold text-white">Indian Flavors</span>
+                    </div>
+                    <p class="text-gray-400">Authentic Indian recipes made simple and healthy for modern kitchens.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="p-2 bg-gray-800 rounded-full hover:bg-orange-600 transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-2 bg-gray-800 rounded-full hover:bg-orange-600 transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-2 bg-gray-800 rounded-full hover:bg-orange-600 transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="p-2 bg-gray-800 rounded-full hover:bg-orange-600 transition"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-orange-500 transition">Home</a></li>
+                        <li><a href="#recipes" class="hover:text-orange-500 transition">Recipes</a></li>
+                        <li><a href="#categories" class="hover:text-orange-500 transition">Categories</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Popular Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-orange-500 transition">Breakfast</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">Curries</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">Rice Dishes</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">Street Food</a></li>
+                        <li><a href="#" class="hover:text-orange-500 transition">Desserts</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i data-lucide="mail" class="w-5 h-5 mt-0.5 text-orange-500"></i>
+                            <span>shobhitsaurabh37@gmail.com</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 mt-0.5 text-orange-500"></i>
+                            <span>Mumbai, India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-500">&copy; 2024 Indian Flavors. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden overflow-y-auto">
+        <div class="min-h-screen px-4 text-center">
+            <div class="fixed inset-0" onclick="closeModal()"></div>
+            <div class="inline-block w-full max-w-4xl my-8 text-left align-middle transition-all transform bg-white rounded-2xl shadow-2xl overflow-hidden relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-10 p-2 bg-white/90 rounded-full hover:bg-gray-100 transition">
+                    <i data-lucide="x" class="w-6 h-6 text-gray-700"></i>
+                </button>
+                <div id="modalContent" class="bg-white">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <div class="flex items-center space-x-2">
+            <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+            <span id="toastMessage">Success!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
